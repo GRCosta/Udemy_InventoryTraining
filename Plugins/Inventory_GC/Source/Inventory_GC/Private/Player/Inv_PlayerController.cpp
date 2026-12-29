@@ -8,6 +8,7 @@
 #include "InputMappingContext.h"
 #include "Inventory_GC.h"
 #include "Interaction/Inv_Highlightable.h"
+#include "InventoryManagement/Components/Inv_InventoryComponent.h"
 #include "Items/Components/Inv_ItemComponent.h"
 #include "Kismet/GameplayStatics.h"
 #include "Widgets/HUD/Inv_HUDWidget.h"
@@ -16,7 +17,7 @@ AInv_PlayerController::AInv_PlayerController()
 {
 	PrimaryActorTick.bCanEverTick = true;
 	TraceLenght = 500.0;
-	ItemTraceChannel = ECollisionChannel::ECC_GameTraceChannel1; //GameTraceChannel1 is the first custom value (which is the same as out custom trace). But this gets overwritten. 
+	ItemTraceChannel = ECollisionChannel::ECC_GameTraceChannel1; //GameTraceChannel1 is the first custom value (which is the same as our custom trace). But this gets overwritten. 
 }
 
 void AInv_PlayerController::Tick(float DeltaTime)
@@ -25,12 +26,18 @@ void AInv_PlayerController::Tick(float DeltaTime)
 	TraceForItem();
 }
 
+void AInv_PlayerController::ToggleInventory()
+{
+	if (!InventoryComponent.IsValid()) return;
+	InventoryComponent->ToggleInventoryMenu();
+}
+
 void AInv_PlayerController::BeginPlay()
 {
 	Super::BeginPlay();
 	
 	//UE_LOG(LogInventory, Log, TEXT("Begin play for PlayerController"));
-	
+		
 	UEnhancedInputLocalPlayerSubsystem* Subsystem = ULocalPlayer::GetSubsystem<UEnhancedInputLocalPlayerSubsystem>(GetLocalPlayer());
 	if (IsValid(Subsystem))
 	{
@@ -39,6 +46,8 @@ void AInv_PlayerController::BeginPlay()
 			Subsystem->AddMappingContext(CurrentContext, 0);
 		}
 	}	
+	
+	InventoryComponent = FindComponentByClass<UInv_InventoryComponent>();
 	
 	CreateHUDWidget();
 }
@@ -49,6 +58,8 @@ void AInv_PlayerController::SetupInputComponent()
 	
 	UEnhancedInputComponent* EnhancedComponent = CastChecked<UEnhancedInputComponent>(InputComponent);
 	EnhancedComponent->BindAction(PrimaryInteractionAction, ETriggerEvent::Started, this, &AInv_PlayerController::PrimaryInteract);
+	EnhancedComponent->BindAction(ToggleInventoryAction, ETriggerEvent::Started, this, &AInv_PlayerController::ToggleInventory);
+	
 }
 
 void AInv_PlayerController::PrimaryInteract()
