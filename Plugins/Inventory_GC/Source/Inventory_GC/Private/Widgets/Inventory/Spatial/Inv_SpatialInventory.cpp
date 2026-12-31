@@ -18,6 +18,16 @@ void UInv_SpatialInventory::NativeOnInitialized()
 	ShowEquippables(); // Initialize the grid box with one category
 }
 
+FInv_SlotAvailabilityResult UInv_SpatialInventory::HasRoomForItem(UInv_ItemComponent* ItemComponent) const
+{
+	FInv_SlotAvailabilityResult Result;
+	Result.TotalRoomToFill = 1;
+	return Result;  //Just for testing 
+	
+	
+	//return FInv_SlotAvailabilityResult();  //TODO: Finish this section
+}
+
 void UInv_SpatialInventory::ShowEquippables()
 {
 	SetActiveGrid(Grid_Equippables, Button_Equippables);
@@ -35,6 +45,7 @@ void UInv_SpatialInventory::ShowCraftables()
 
 void UInv_SpatialInventory::DisableButton(UButton* Button)
 {
+	// Makes sure all buttons are enabled, then disabled the one passed in
 	Button_Equippables->SetIsEnabled(true);
 	Button_Consumables->SetIsEnabled(true);
 	Button_Craftables->SetIsEnabled(true);

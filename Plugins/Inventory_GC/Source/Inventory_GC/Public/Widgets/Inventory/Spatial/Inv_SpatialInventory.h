@@ -20,10 +20,13 @@ class INVENTORY_GC_API UInv_SpatialInventory : public UInv_InventoryBase
 public:
 	virtual void NativeOnInitialized() override;
 	
+	virtual FInv_SlotAvailabilityResult HasRoomForItem(UInv_ItemComponent* ItemComponent) const override;
+	
 private:
 	UPROPERTY(meta = (BindWidget))
 	TObjectPtr<UWidgetSwitcher> Switcher;
 	
+	// Categories
 	UPROPERTY(meta = (BindWidget))
 	TObjectPtr<UInv_InventoryGrid> Grid_Equippables;
 	
@@ -33,7 +36,7 @@ private:
 	UPROPERTY(meta = (BindWidget))
 	TObjectPtr<UInv_InventoryGrid> Grid_Craftables;
 	
-	
+	// Buttons Setup
 	UPROPERTY(meta = (BindWidget))
 	TObjectPtr<UButton> Button_Equippables;
 	

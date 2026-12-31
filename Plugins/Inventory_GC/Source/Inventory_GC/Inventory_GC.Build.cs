@@ -26,6 +26,10 @@ public class Inventory_GC : ModuleRules
 			new string[]
 			{
 				"Core",
+				"NetCore",
+				"GameplayTags",
+				/*"StructUtils" -> It was deprecated and moved into the core engine in UE 5.5:
+				 Since UE 5.7, you generally don't need to add StructUtils as a plugin or module dependency at all.*/
 				// ... add other public dependencies that you statically link with here ...
 			}
 			);
